@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+inventory.env
+run/
+bench/results/
+*.log
+web.err
+agent.err
+.DS_Store
+Thumbs.db

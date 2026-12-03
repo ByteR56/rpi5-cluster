@@ -1,0 +1,15 @@
+[Unit]
+Description=Raspberry Pi cluster metrics agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Environment=AGENT_PORT=9101
+ExecStart=/usr/bin/python3 /usr/local/bin/rpi-cluster-agent
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

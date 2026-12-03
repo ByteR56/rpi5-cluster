@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rpi5-cluster</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>rpi5-cluster</b><span class="sep">/</span><span id="source">-</span></div>
+  <div class="head-right">
+    <span id="clock">-</span>
+    <span class="sep">/</span>
+    <span>polls <b id="polls">-</b></span>
+  </div>
+</header>
+
+<section id="summary">
+  <div class="kv"><span>nodes</span><b id="sum-nodes">-</b></div>
+  <div class="kv"><span>cores</span><b id="sum-cores">-</b></div>
+  <div class="kv"><span>avg cpu</span><b id="sum-cpu">-</b></div>
+  <div class="kv"><span>max temp</span><b id="sum-temp">-</b></div>
+  <div class="kv"><span>mem used</span><b id="sum-mem">-</b></div>
+  <div class="kv"><span>status</span><b id="sum-status">-</b></div>
+</section>
+
+<main>
+  <section id="table-wrap">
+    <table id="nodes">
+      <thead>
+        <tr>
+          <th>node</th><th>role</th><th>ip</th><th>cpu</th><th class="num">%</th>
+          <th class="num">mem %</th><th class="num">temp</th><th class="num">load1</th>
+          <th class="num">rx</th><th class="num">tx</th><th>uptime</th><th>state</th>
+        </tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="12" class="empty">waiting for data...</td></tr></tbody>
+    </table>
+  </section>
+
+  <section id="chart-wrap">
+    <div class="chart-head">
+      <span>cpu history</span>
+      <div id="legend" class="legend"></div>
+    </div>
+    <canvas id="chart"></canvas>
+    <div class="chart-foot">last 180 samples, 1 sample = poll interval</div>
+  </section>
+</main>
+
+<footer>
+  <span>metrics agent: GET /metrics :9101 on each node</span>
+  <span id="error"></span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
