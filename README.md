@@ -1,5 +1,7 @@
 # rpi5-cluster — несколько Raspberry Pi 5 как одна вычислительная система
 
+[![ci](https://github.com/ByteR56/rpi5-cluster/actions/workflows/ci.yml/badge.svg)](https://github.com/ByteR56/rpi5-cluster/actions/workflows/ci.yml)
+
 Практическая сборка кластера из двух и более Raspberry Pi 5: общая сеть,
 общий диск, MPI для параллельных расчётов и k3s для контейнеров. Плюс
 мониторинг, бенчмарки и несколько готовых задач, которые можно запускать.
